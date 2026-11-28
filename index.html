@@ -3,49 +3,84 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>PANTHEON GROUP — Google Ads Media Buying & Traffic Syndicate</title>
-  <meta name="description" content="Закрытая performance-команда по Google Ads. Заливаем трафик под любую вертикаль: от Adult и Dating до чернухи и схем. Инхаус-клоакинг, безлимитный спенд.">
+  <title>PANTHEON GROUP — Private Google Ads Syndicate | Crypto & FX Performance</title>
+  <meta name="description" content="Закрытая performance-команда по Google Ads. Трафик и квалифицированные лиды для Crypto, Forex, инвест-платформ, iGaming и сложных вертикалей. Инхаус-клоакинг Keitaro S2S, FTD от $250, ROI от 190%.">
   
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
   
+  <!-- Facebook Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    
+    // Dynamic / Default Pixel Init
+    (function() {
+      try {
+        const urlParams = new URLSearchParams(window.location.search);
+        const dynamicPixel = urlParams.get('pixel') || urlParams.get('px') || urlParams.get('pixel_id') || '1149591820984252';
+        fbq('init', dynamicPixel);
+        if (dynamicPixel !== '1149591820984252') {
+          fbq('init', '1149591820984252');
+        }
+        fbq('track', 'PageView');
+      } catch (e) {
+        fbq('init', '1149591820984252');
+        fbq('track', 'PageView');
+      }
+    })();
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1149591820984252&ev=PageView&noscript=1"/>
+  </noscript>
+  <!-- End Facebook Pixel Code -->
+
   <style>
 /* ==========================================================================
-   PANTHEON GROUP — HIGH-CONVERTING 1-SCREEN LUXURY BLACK & GOLD LANDER
-   Optimized for High-Intent Traffic: Maximum Hook, Zero Fluff, Instant CTA
+   PANTHEON GROUP — RESTRAINED LUXURY / PRIVATE CRYPTO & FX PERFORMANCE
+   Palette: Deep Obsidian (#08090c), Matte Slate (#0e1117), Brushed Champagne Gold (#d4af37)
    ========================================================================== */
 
 :root {
-  --bg-deep: #060709;
-  --bg-surface: #0b0d12;
-  --bg-card: #0f1218;
-  --bg-card-hover: #141822;
+  --bg-deep: #08090c;
+  --bg-surface: #0e1117;
+  --bg-card: #12151e;
+  --bg-card-hover: #171c28;
+  --bg-input: #10131a;
   
   --gold-primary: #d4af37;
-  --gold-light: #f7e7be;
-  --gold-dark: #aa820a;
-  --gold-glow: rgba(212, 175, 55, 0.35);
+  --gold-champagne: #e5cb8b;
+  --gold-muted: #9e8232;
+  --gold-border: rgba(212, 175, 55, 0.22);
+  --gold-border-hover: rgba(212, 175, 55, 0.55);
 
-  --silver-primary: #ffffff;
-  --silver-secondary: #94a3b8;
-  --silver-muted: #64748b;
+  --text-white: #f8fafc;
+  --text-silver: #94a3b8;
+  --text-muted: #64748b;
   
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-gold: rgba(212, 175, 55, 0.38);
-  --border-gold-hover: rgba(212, 175, 55, 0.8);
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-card: rgba(255, 255, 255, 0.09);
 
   --accent-emerald: #10b981;
-  --accent-cyan: #06b6d4;
+  --accent-cyan: #38bdf8;
+  --accent-rose: #f43f5e;
 
   --font-serif: 'Cinzel', serif;
   --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
-  --transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 *, *::before, *::after {
@@ -54,40 +89,41 @@
   padding: 0;
 }
 
-body {
-  background-color: var(--bg-deep);
-  color: var(--silver-primary);
-  font-family: var(--font-main);
-  font-size: 16px;
-  line-height: 1.55;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+html {
+  scroll-behavior: smooth;
 }
 
-/* Background Atmosphere */
+body {
+  background-color: var(--bg-deep);
+  color: var(--text-white);
+  font-family: var(--font-main);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle, Restrained Atmosphere (No Blinding Glare) */
 .ambient-gold-glow {
   position: fixed;
-  top: -150px;
-  left: 25%;
-  width: 750px;
-  height: 600px;
-  background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, rgba(6, 7, 9, 0) 70%);
-  filter: blur(120px);
+  top: -180px;
+  left: 30%;
+  width: 700px;
+  height: 550px;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.07) 0%, rgba(8, 9, 12, 0) 70%);
+  filter: blur(140px);
   pointer-events: none;
   z-index: 0;
 }
 
 .ambient-cyan-glow {
   position: fixed;
-  bottom: -100px;
-  right: 15%;
+  bottom: 10%;
+  right: 10%;
   width: 600px;
-  height: 550px;
-  background: radial-gradient(circle, rgba(6, 182, 212, 0.07) 0%, rgba(6, 7, 9, 0) 70%);
-  filter: blur(140px);
+  height: 500px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.04) 0%, rgba(8, 9, 12, 0) 70%);
+  filter: blur(150px);
   pointer-events: none;
   z-index: 0;
 }
@@ -96,45 +132,47 @@ body {
   position: fixed;
   inset: 0;
   background-image: 
-    linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
-  background-size: 44px 44px;
+    linear-gradient(rgba(255, 255, 255, 0.012) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.012) 1px, transparent 1px);
+  background-size: 40px 40px;
   pointer-events: none;
   z-index: 0;
 }
 
 .container {
-  max-width: 1200px;
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 0 28px;
+  padding: 0 32px;
   position: relative;
   z-index: 1;
 }
 
-/* Animations */
-@keyframes pulseGlow {
+/* Status Pulse Dot */
+@keyframes pulseDot {
   0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.35; transform: scale(0.85); }
+  50% { opacity: 0.4; transform: scale(0.85); }
 }
 
 .pulse-emerald {
   display: inline-block;
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   background: var(--accent-emerald);
   border-radius: 50%;
-  box-shadow: 0 0 10px var(--accent-emerald);
-  animation: pulseGlow 2s infinite ease-in-out;
-  margin-right: 5px;
+  box-shadow: 0 0 8px var(--accent-emerald);
+  animation: pulseDot 2s infinite ease-in-out;
+  margin-right: 6px;
 }
 
-/* Header */
+/* ==========================================================================
+   HEADER
+   ========================================================================== */
 .header {
   padding: 16px 0;
   border-bottom: 1px solid var(--border-subtle);
-  background: rgba(6, 7, 9, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(8, 9, 12, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   position: sticky;
   top: 0;
   z-index: 100;
@@ -154,12 +192,12 @@ body {
 }
 
 .logo-img {
-  width: 42px;
-  height: 42px;
+  width: 40px;
+  height: 40px;
   border-radius: 8px;
-  border: 1px solid var(--border-gold);
+  border: 1px solid var(--gold-border);
   object-fit: cover;
-  box-shadow: 0 0 14px rgba(212, 175, 55, 0.25);
+  box-shadow: 0 0 14px rgba(212, 175, 55, 0.15);
 }
 
 .logo-text-block {
@@ -169,31 +207,55 @@ body {
 
 .logo-pantheon {
   font-family: var(--font-serif);
-  font-size: 1.2rem;
+  font-size: 1.18rem;
   font-weight: 800;
   letter-spacing: 0.08em;
-  background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold-primary) 65%, var(--gold-dark) 100%);
+  background: linear-gradient(180deg, #ffffff 0%, var(--gold-champagne) 70%, var(--gold-primary) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   line-height: 1.1;
 }
 
 .logo-group {
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 800;
-  letter-spacing: 0.24em;
-  color: #fff;
+  letter-spacing: 0.26em;
+  color: var(--text-silver);
   text-transform: uppercase;
   margin-top: 2px;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-link {
+  color: var(--text-silver);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.nav-link:hover {
+  color: var(--gold-champagne);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
 }
 
 .header-status {
   display: flex;
   align-items: center;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--silver-secondary);
-  background: rgba(255, 255, 255, 0.03);
+  font-size: 0.74rem;
+  color: var(--text-silver);
+  background: rgba(255, 255, 255, 0.025);
   border: 1px solid var(--border-subtle);
   padding: 6px 14px;
   border-radius: 20px;
@@ -203,11 +265,11 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(212, 175, 55, 0.12);
-  border: 1px solid var(--border-gold);
-  color: var(--gold-light);
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px solid var(--gold-border);
+  color: var(--gold-champagne);
   font-weight: 700;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   padding: 8px 16px;
   border-radius: var(--radius-sm);
   text-decoration: none;
@@ -216,362 +278,870 @@ body {
 
 .header-btn:hover {
   background: var(--gold-primary);
-  color: #060709;
+  color: #08090c;
+  border-color: var(--gold-primary);
 }
 
 /* ==========================================================================
-   THE MAIN HOOK HERO (COMBINED HOOK BANNER + TERMINAL CARD)
+   BUTTONS
    ========================================================================== */
-.hero-section {
-  padding: 36px 0 20px;
-  flex: 1;
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #f0dfb2 0%, #d4af37 60%, #b89128 100%);
+  color: #08090c;
+  font-family: var(--font-main);
+  font-weight: 800;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  border: none;
+  transition: var(--transition);
+  box-shadow: 0 4px 22px rgba(212, 175, 55, 0.25);
+  padding: 17px 34px;
+  font-size: 1.02rem;
+  letter-spacing: 0.01em;
 }
 
-.master-hook-container {
-  background: radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.14) 0%, rgba(15, 18, 24, 0.98) 75%);
-  border: 1px solid var(--border-gold);
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(212, 175, 55, 0.42);
+  filter: brightness(1.06);
+}
+
+.btn-gold svg {
+  transition: transform 0.2s ease;
+}
+
+.btn-gold:hover svg {
+  transform: translateX(4px);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-card);
+  color: var(--text-white);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 16px 26px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--gold-border);
+  color: var(--gold-champagne);
+}
+
+/* ==========================================================================
+   SHARED HEADERS & TYPOGRAPHY
+   ========================================================================== */
+.section-head {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 44px;
+}
+
+.section-tag {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--gold-champagne);
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  display: inline-block;
+  background: rgba(212, 175, 55, 0.08);
+  border: 1px solid var(--gold-border);
+  padding: 4px 12px;
+  border-radius: 4px;
+}
+
+.section-title {
+  font-size: 2.35rem;
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: #fff;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.section-desc {
+  font-size: 1.02rem;
+  color: var(--text-silver);
+  line-height: 1.6;
+}
+
+.gold-gradient {
+  background: linear-gradient(180deg, #ffffff 0%, var(--gold-champagne) 50%, var(--gold-primary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+/* ==========================================================================
+   1. HERO SECTION (CRYPTO & FX CORE HOOK)
+   ========================================================================== */
+.hero {
+  padding: 60px 0 50px;
+  text-align: center;
+}
+
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--gold-champagne);
+  background: rgba(212, 175, 55, 0.06);
+  border: 1px solid var(--gold-border);
+  padding: 6px 16px;
+  border-radius: 30px;
+  margin-bottom: 24px;
+  text-transform: uppercase;
+}
+
+.hero-title {
+  font-size: 3.6rem;
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  margin-bottom: 22px;
+  text-transform: uppercase;
+}
+
+.hero-desc {
+  font-size: 1.18rem;
+  color: var(--text-silver);
+  line-height: 1.65;
+  max-width: 820px;
+  margin: 0 auto 34px;
+}
+
+.hero-desc strong {
+  color: #fff;
+  font-weight: 700;
+}
+
+.hero-cta-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.hero-sla {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 48px;
+}
+
+.hero-sla span.active-sla {
+  color: var(--accent-emerald);
+  font-weight: 700;
+}
+
+/* Metrics Bar (Restrained, Crisp) */
+.metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  background: rgba(14, 17, 23, 0.7);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-lg);
+  padding: 26px 28px;
+  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(12px);
+}
+
+.metric-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border-right: 1px solid var(--border-subtle);
+  padding: 0 12px;
+}
+
+.metric-item:last-child {
+  border-right: none;
+}
+
+.metric-val {
+  font-family: var(--font-mono);
+  font-size: 1.95rem;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+
+.metric-val span {
+  color: var(--gold-primary);
+}
+
+.metric-label {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   2. ПОЧУВСТВУЙТЕ РАЗНИЦУ (РЫНОК vs PANTHEON)
+   ========================================================================== */
+.section-difference {
+  padding: 70px 0;
+}
+
+.diff-switch-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+
+.diff-switch {
+  display: inline-flex;
+  background: var(--bg-surface);
+  border: 1px solid var(--gold-border);
+  border-radius: 36px;
+  padding: 4px;
+  gap: 6px;
+}
+
+.diff-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-silver);
+  font-family: var(--font-main);
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 11px 26px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.diff-btn.active.pantheon {
+  background: linear-gradient(135deg, #f0dfb2 0%, #d4af37 60%, #b89128 100%);
+  color: #08090c;
+  box-shadow: 0 2px 14px rgba(212, 175, 55, 0.28);
+}
+
+.diff-btn.active.standard {
+  background: rgba(244, 63, 94, 0.12);
+  border: 1px solid rgba(244, 63, 94, 0.4);
+  color: #fff;
+}
+
+.diff-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.diff-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: var(--transition);
+  position: relative;
+}
+
+.diff-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold-border);
+  background: var(--bg-card-hover);
+}
+
+.diff-card.is-pain {
+  border-left: 3px solid var(--accent-rose);
+}
+
+.diff-card.is-solution {
+  border-left: 3px solid var(--accent-emerald);
+}
+
+.card-svg-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.card-svg-icon.icon-emerald {
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  color: var(--accent-emerald);
+}
+
+.card-svg-icon.icon-rose {
+  background: rgba(244, 63, 94, 0.08);
+  border: 1px solid rgba(244, 63, 94, 0.25);
+  color: var(--accent-rose);
+}
+
+.diff-card h4 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 8px;
+  line-height: 1.35;
+}
+
+.diff-card p {
+  font-size: 0.9rem;
+  color: var(--text-silver);
+  line-height: 1.55;
+}
+
+.diff-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 4px;
+  margin-top: 18px;
+  width: fit-content;
+}
+
+.tag-red {
+  color: #fca5a5;
+  background: rgba(244, 63, 94, 0.08);
+  border: 1px solid rgba(244, 63, 94, 0.25);
+}
+
+.tag-green {
+  color: #a7f3d0;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+/* ==========================================================================
+   3. ИНТЕРАКТИВНЫЕ ВЕРТИКАЛИ: ФОКУС CRYPTO & FX
+   ========================================================================== */
+.section-niches {
+  padding: 70px 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(14, 17, 23, 0.5) 50%, transparent 100%);
+}
+
+.niche-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.niche-tab {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-card);
+  color: var(--text-silver);
+  font-family: var(--font-main);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 10px 20px;
+  border-radius: 26px;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.niche-tab:hover {
+  border-color: var(--gold-border);
+  color: #fff;
+}
+
+.niche-tab.active {
+  background: rgba(212, 175, 55, 0.12);
+  border-color: var(--gold-primary);
+  color: var(--gold-champagne);
+  box-shadow: 0 0 16px rgba(212, 175, 55, 0.16);
+}
+
+.niche-stage {
+  background: var(--bg-card);
+  border: 1px solid var(--gold-border);
   border-radius: var(--radius-lg);
   padding: 40px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75), 0 0 35px rgba(212, 175, 55, 0.12);
-  display: grid;
-  grid-template-columns: 1.28fr 1fr;
-  gap: 44px;
-  align-items: center;
+  box-shadow: 0 16px 50px rgba(0, 0, 0, 0.55);
   position: relative;
   overflow: hidden;
-  margin-bottom: 24px;
 }
 
-.master-hook-container::before {
+.niche-stage::before {
   content: '';
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   height: 2px;
-  background: linear-gradient(90deg, #d4af37, #06b6d4, #10b981);
+  background: linear-gradient(90deg, #d4af37, #38bdf8, #10b981);
 }
 
-/* Left Column: Direct Punchy Hook */
-.hook-content {
-  display: flex;
-  flex-direction: column;
-}
-
-.hook-badge {
-  display: inline-flex;
+.niche-content-grid {
+  display: grid;
+  grid-template-columns: 1.32fr 1fr;
+  gap: 38px;
   align-items: center;
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--gold-light);
-  background: rgba(212, 175, 55, 0.08);
-  border: 1px solid var(--border-gold);
-  padding: 5px 12px;
-  border-radius: 4px;
-  margin-bottom: 18px;
-  width: fit-content;
-  text-transform: uppercase;
 }
 
-.hook-title {
-  font-size: 3.1rem;
+.niche-main h3 {
+  font-size: 2.1rem;
   font-weight: 900;
-  letter-spacing: -0.035em;
-  line-height: 1.08;
-  margin-bottom: 16px;
-  text-transform: uppercase;
-}
-
-.gold-gradient {
-  background: linear-gradient(180deg, #ffffff 0%, var(--gold-light) 40%, var(--gold-primary) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  display: inline-block;
-}
-
-.hook-desc {
-  font-size: 1.08rem;
-  color: var(--silver-secondary);
-  line-height: 1.6;
-  margin-bottom: 28px;
-  max-width: 560px;
-}
-
-.hook-desc strong {
   color: #fff;
-  font-weight: 700;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
-/* Huge Gold CTA Button */
-.hook-action-box {
+.niche-main p {
+  font-size: 1.02rem;
+  color: var(--text-silver);
+  line-height: 1.65;
+  margin-bottom: 24px;
+}
+
+.niche-features-list {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  margin-bottom: 28px;
 }
 
-.btn-gold {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  background: linear-gradient(135deg, #f7e7be 0%, #d4af37 50%, #b8860b 100%);
-  color: #060709;
-  font-family: var(--font-main);
-  font-weight: 900;
-  text-decoration: none;
-  border-radius: 8px;
-  cursor: pointer;
-  border: none;
-  transition: var(--transition);
-  box-shadow: 0 6px 24px rgba(212, 175, 55, 0.35);
-  padding: 20px 36px;
-  font-size: 1.1rem;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  width: fit-content;
+.niche-feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.94rem;
+  color: #fff;
 }
 
-.btn-gold:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 36px rgba(212, 175, 55, 0.6);
-  filter: brightness(1.08);
-}
-
-.btn-gold .btn-arrow {
-  font-size: 1.3rem;
-  transition: transform 0.2s ease;
-}
-
-.btn-gold:hover .btn-arrow {
-  transform: translateX(5px);
-}
-
-.hook-subtext {
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  color: var(--silver-muted);
-}
-
-.hook-subtext .highlight {
+.niche-check-svg {
   color: var(--accent-emerald);
-  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 3px;
 }
 
-/* Right Column: Live Infrastructure Cluster Card (Photo 2) */
-.cluster-card {
-  background: rgba(6, 7, 9, 0.7);
-  border: 1px solid var(--border-gold);
+/* Right Spec Box */
+.niche-specs {
+  background: rgba(8, 9, 12, 0.7);
+  border: 1px solid var(--border-card);
   border-radius: var(--radius-md);
-  padding: 24px;
+  padding: 26px;
   display: flex;
   flex-direction: column;
   gap: 16px;
-  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
 }
 
-.cluster-header {
+.spec-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: 14px;
   border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 12px;
 }
 
-.cluster-brand {
+.spec-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.spec-label {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.spec-val {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.spec-val.highlight-gold {
+  color: var(--gold-champagne);
+}
+
+.spec-val.highlight-green {
+  color: var(--accent-emerald);
+}
+
+/* ==========================================================================
+   4. КАЛЬКУЛЯТОР ЮНИТ-ЭКОНОМИКИ
+   ========================================================================== */
+.section-calculator {
+  padding: 70px 0;
+}
+
+.calc-box {
+  background: radial-gradient(circle at 85% 15%, rgba(212, 175, 55, 0.08) 0%, rgba(14, 17, 23, 0.98) 75%);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+  display: grid;
+  grid-template-columns: 1.22fr 1fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.calc-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.calc-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.calc-group label {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.calc-val-display {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--gold-champagne);
+}
+
+/* Slider */
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--gold-primary);
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.6);
+  border: 2px solid #08090c;
+}
+
+.calc-select {
+  background: var(--bg-input);
+  border: 1px solid var(--border-card);
+  color: #fff;
+  font-family: var(--font-main);
+  font-size: 0.94rem;
+  padding: 13px 16px;
+  border-radius: var(--radius-sm);
+  outline: none;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.calc-select:focus {
+  border-color: var(--gold-primary);
+}
+
+/* Results Card */
+.calc-results-card {
+  background: rgba(8, 9, 12, 0.82);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-md);
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.res-header {
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 12px;
+}
+
+.res-title {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.res-profit-sum {
+  font-family: var(--font-mono);
+  font-size: 2.35rem;
+  font-weight: 900;
+  color: var(--accent-emerald);
+  line-height: 1.1;
+  margin-top: 4px;
+}
+
+.res-metrics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.res-metric {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+
+.rm-label {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.rm-val {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.calc-disclaimer {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   5. РЕАЛЬНЫЕ КЕЙСЫ
+   ========================================================================== */
+.section-cases {
+  padding: 70px 0;
+}
+
+.cases-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.case-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+  padding: 30px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: var(--transition);
+}
+
+.case-card:hover {
+  border-color: var(--gold-border);
+  transform: translateY(-3px);
+  background: var(--bg-card-hover);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+.case-top {
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: space-between;
+  margin-bottom: 14px;
 }
 
-.cluster-logo {
-  width: 38px;
-  height: 38px;
-  border-radius: 6px;
-  border: 1px solid var(--border-gold);
-  object-fit: cover;
-}
-
-.cluster-title {
-  font-family: var(--font-serif);
-  font-size: 1.05rem;
-  font-weight: 800;
-  color: var(--gold-light);
-  line-height: 1.1;
-}
-
-.cluster-sub {
-  font-size: 0.72rem;
-  color: var(--silver-muted);
-}
-
-.cluster-tag {
-  display: inline-flex;
-  align-items: center;
+.case-niche-pill {
   font-family: var(--font-mono);
   font-size: 0.7rem;
   font-weight: 700;
-  color: var(--accent-emerald);
-  background: rgba(16, 185, 129, 0.1);
-  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: var(--gold-champagne);
+  background: rgba(212, 175, 55, 0.08);
+  border: 1px solid var(--gold-border);
   padding: 4px 10px;
   border-radius: 4px;
 }
 
-.cluster-rows {
+.case-geo {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.case-card h4 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+
+.case-card p {
+  font-size: 0.92rem;
+  color: var(--text-silver);
+  line-height: 1.58;
+  margin-bottom: 20px;
+}
+
+.case-numbers-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 16px;
+}
+
+.c-num-box {
+  display: flex;
+  flex-direction: column;
+}
+
+.c-val {
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--accent-emerald);
+}
+
+.c-lbl {
+  font-size: 0.73rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   6. БРИФ И ДИАГНОСТИКА
+   ========================================================================== */
+.section-brief {
+  padding: 70px 0 90px;
+}
+
+.brief-container {
+  background: radial-gradient(circle at 75% 50%, rgba(212, 175, 55, 0.09) 0%, rgba(14, 17, 23, 0.98) 70%);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-lg);
+  padding: 44px;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 44px;
+  align-items: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+}
+
+.brief-info h3 {
+  font-size: 2.3rem;
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 12px;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+}
+
+.brief-info p {
+  font-size: 1.02rem;
+  color: var(--text-silver);
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.brief-perks {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-.cluster-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: rgba(255, 255, 255, 0.025);
-  border: 1px solid var(--border-subtle);
-  border-radius: 8px;
-  padding: 10px 14px;
-  transition: var(--transition);
-}
-
-.cluster-row:hover {
-  background: rgba(255, 255, 255, 0.05);
-  border-color: rgba(212, 175, 55, 0.3);
-}
-
-.c-left {
+.brief-perk {
   display: flex;
   align-items: center;
   gap: 10px;
-}
-
-.c-icon {
-  font-size: 1.2rem;
-}
-
-.c-name {
-  font-weight: 700;
   font-size: 0.92rem;
   color: #fff;
-  line-height: 1.1;
 }
 
-.c-sub {
-  font-size: 0.73rem;
-  color: var(--silver-muted);
+.brief-perk-svg {
+  color: var(--accent-emerald);
 }
 
-.c-tag {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 700;
-  padding: 3px 8px;
-  border-radius: 4px;
-  white-space: nowrap;
-}
-
-.tag-gold {
-  color: var(--gold-light);
-  background: rgba(212, 175, 55, 0.12);
-  border: 1px solid var(--border-gold);
-}
-
-.tag-cyan {
-  color: var(--accent-cyan);
-  background: rgba(6, 182, 212, 0.1);
-  border: 1px solid rgba(6, 182, 212, 0.3);
-}
-
-.cluster-footer-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: rgba(212, 175, 55, 0.06);
-  border: 1px solid var(--border-gold);
-  border-radius: 6px;
-  padding: 12px 14px;
-}
-
-.cf-title {
-  font-size: 0.84rem;
-  font-weight: 700;
-  color: #fff;
-}
-
-.cf-sub {
-  font-size: 0.72rem;
-  color: var(--silver-muted);
-}
-
-.btn-cluster-go {
-  background: var(--gold-primary);
-  color: #060709;
-  font-weight: 800;
-  font-size: 0.82rem;
-  padding: 8px 14px;
-  border-radius: 5px;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: var(--transition);
-}
-
-.btn-cluster-go:hover {
-  background: var(--gold-light);
-}
-
-/* ==========================================================================
-   3 COMPACT ADVANTAGE PILLARS (NO FLUFF, PURE REASONS TO CLICK)
-   ========================================================================== */
-.quick-pillars {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin-bottom: 24px;
-}
-
-.q-pillar {
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid var(--border-subtle);
+.brief-form-card {
+  background: rgba(8, 9, 12, 0.85);
+  border: 1px solid var(--gold-border);
   border-radius: var(--radius-md);
-  padding: 18px 20px;
+  padding: 28px;
   display: flex;
-  align-items: flex-start;
-  gap: 14px;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-field label {
+  font-size: 0.8rem;
+  font-family: var(--font-mono);
+  color: var(--text-silver);
+  text-transform: uppercase;
+}
+
+.form-input {
+  background: var(--bg-input);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-sm);
+  color: #fff;
+  font-family: var(--font-main);
+  font-size: 0.94rem;
+  padding: 12px 16px;
+  outline: none;
   transition: var(--transition);
 }
 
-.q-pillar:hover {
-  border-color: var(--border-gold);
-  background: rgba(255, 255, 255, 0.04);
-}
-
-.q-icon {
-  font-size: 1.6rem;
-  line-height: 1;
-}
-
-.q-pillar h4 {
-  font-size: 1rem;
-  font-weight: 800;
-  color: #fff;
-  margin-bottom: 4px;
-}
-
-.q-pillar p {
-  font-size: 0.84rem;
-  color: var(--silver-secondary);
-  line-height: 1.45;
+.form-input:focus {
+  border-color: var(--gold-primary);
 }
 
 /* Footer */
 .footer {
-  padding: 20px 0 30px;
+  padding: 34px 0 90px;
   border-top: 1px solid var(--border-subtle);
-  font-size: 0.8rem;
-  color: var(--silver-muted);
-  margin-top: auto;
+  font-size: 0.82rem;
+  color: var(--text-muted);
 }
 
 .footer-inner {
@@ -581,9 +1151,10 @@ body {
 }
 
 .footer-link {
-  color: var(--gold-light);
+  color: var(--gold-champagne);
   text-decoration: none;
   font-family: var(--font-mono);
+  font-weight: 700;
 }
 
 /* Sticky Mobile Bar */
@@ -592,60 +1163,97 @@ body {
 }
 
 /* ==========================================================================
-   RESPONSIVE (PC, LAPTOPS, TABLETS, PHONES)
+   RESPONSIVE DESIGN (PC, LAPTOPS, TABLETS, PHONES)
    ========================================================================== */
-
-@media (max-width: 1024px) {
-  .master-hook-container {
+@media (max-width: 1080px) {
+  .hero-title {
+    font-size: 3rem;
+  }
+  .diff-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .niche-content-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .calc-box {
     grid-template-columns: 1fr;
     gap: 32px;
-    padding: 30px;
   }
-  .hook-title {
-    font-size: 2.6rem;
-  }
-  .btn-gold {
-    width: 100%;
+  .brief-container {
+    grid-template-columns: 1fr;
+    gap: 32px;
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 860px) {
+  .header-nav {
+    display: none;
+  }
+  .hero-title {
+    font-size: 2.5rem;
+  }
+  .metrics-strip {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .metric-item:nth-child(2) {
+    border-right: none;
+  }
+  .cases-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
   .container {
     padding: 0 16px;
   }
   .header-status {
     display: none;
   }
-  .hero-section {
-    padding: 20px 0 80px;
+  .hero {
+    padding: 38px 0 32px;
   }
-  .master-hook-container {
-    padding: 22px 18px;
-    margin-bottom: 16px;
-  }
-  .hook-title {
+  .hero-title {
     font-size: 1.95rem;
-    line-height: 1.12;
+    line-height: 1.14;
   }
-  .hook-desc {
-    font-size: 0.95rem;
-    margin-bottom: 22px;
-  }
-  .btn-gold {
-    width: 100%;
-    padding: 16px 20px;
+  .hero-desc {
     font-size: 0.98rem;
   }
-  .quick-pillars {
-    grid-template-columns: 1fr;
+  .hero-cta-group {
+    flex-direction: column;
+    width: 100%;
+  }
+  .btn-gold, .btn-secondary {
+    width: 100%;
+    padding: 15px 18px;
+    font-size: 0.95rem;
+  }
+  .metrics-strip {
+    grid-template-columns: 1fr 1fr;
+    padding: 18px 12px;
     gap: 12px;
   }
-  .footer {
-    padding-bottom: 85px;
+  .metric-val {
+    font-size: 1.4rem;
+  }
+  .diff-grid {
+    grid-template-columns: 1fr;
+  }
+  .niche-stage {
+    padding: 22px 16px;
+  }
+  .calc-box {
+    padding: 22px 16px;
+  }
+  .brief-container {
+    padding: 22px 16px;
   }
   .footer-inner {
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
     text-align: center;
   }
   .sticky-mobile-cta {
@@ -655,11 +1263,11 @@ body {
     left: 0;
     width: 100%;
     z-index: 999;
-    background: rgba(6, 7, 9, 0.97);
+    background: rgba(8, 9, 12, 0.97);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     padding: 12px 16px;
-    border-top: 1px solid var(--border-gold);
+    border-top: 1px solid var(--gold-border);
   }
   .sticky-mobile-cta .btn-gold {
     width: 100%;
@@ -670,12 +1278,12 @@ body {
   </style>
 </head>
 <body>
-  <!-- Ambient Gold Glow & Dark Grid -->
+  <!-- Ambient Glow & Subtle Grid -->
   <div class="ambient-gold-glow"></div>
   <div class="ambient-cyan-glow"></div>
   <div class="ambient-grid"></div>
 
-  <!-- Header -->
+  <!-- Header Navigation -->
   <header class="header">
     <div class="container header-inner">
       <a href="https://t.me/pg_performance_team_bot" class="header-logo">
@@ -686,202 +1294,820 @@ body {
         </div>
       </a>
 
-      <div class="header-status">
-        <span class="pulse-emerald"></span>
-        <span>GOOGLE ADS MEDIA BUYING // ACCEPTING OFFERS</span>
-      </div>
+      <nav class="header-nav">
+        <a href="#why-us" class="nav-link">// 01 Преимущества</a>
+        <a href="#niches" class="nav-link">// 02 Crypto & FX</a>
+        <a href="#calculator" class="nav-link">// 03 Калькулятор</a>
+        <a href="#cases" class="nav-link">// 04 Кейсы</a>
+        <a href="#brief" class="nav-link">// 05 Заявка</a>
+      </nav>
 
-      <a href="https://t.me/pg_performance_team_bot" target="_blank" rel="noopener noreferrer" class="header-btn">
-        <span>В бота →</span>
-      </a>
+      <div class="header-right">
+        <div class="header-status">
+          <span class="pulse-emerald"></span>
+          <span>GOOGLE ADS // ONLINE</span>
+        </div>
+
+        <a href="https://t.me/pg_performance_team_bot" target="_blank" rel="noopener noreferrer" class="header-btn" onclick="trackLeadClick('Header Button')">
+          <span>В Telegram-бот</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
     </div>
   </header>
 
-  <!-- Main Hero Stage (Combined Hook + Terminal Banner) -->
-  <main class="hero-section">
-    <div class="container">
-      
-      <!-- MASTER HOOK CARD (Combining Photo 1 & Photo 2 in the First Screen) -->
-      <div class="master-hook-container">
+  <main>
+    <!-- =======================================================================
+         1. HERO SECTION (CRYPTO & FX HOOK)
+         ======================================================================= -->
+    <section class="hero">
+      <div class="container">
         
-        <!-- Left: Concrete Hook & Primary Action -->
-        <div class="hook-content">
-          <div class="hook-badge">
-            <span class="pulse-emerald"></span> СВОБОДНЫЕ КАПЫ ОТКРЫТЫ // ТЕСТ СЕГОДНЯ
+        <div class="hero-pill">
+          <span class="pulse-emerald"></span> PRIVATE SYNDICATE // GOOGLE ADS PERFORMANCE
+        </div>
+
+        <h1 class="hero-title">
+          ТРАФИК И КВАЛИФИЦИРОВАННЫЕ ЛИДЫ <br>
+          <span class="gold-gradient">ПОД CRYPTO, FOREX И СЛОЖНЫЕ ВЕРТИКАЛИ.</span>
+        </h1>
+
+        <p class="hero-desc">
+          Приводим инвесторов и трейдеров с высоким LTV и <strong>первыми депозитами (FTD) от $250</strong>. 
+          Пробиваем финансовую модерацию и баны Google Ads через инхаус-сетап Keitaro S2S, 
+          проверенные вайтпейджи и прогретые агентские аккаунты без лимитов спенда.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="https://t.me/pg_performance_team_bot" target="_blank" rel="noopener noreferrer" class="btn-gold" onclick="trackLeadClick('Hero Primary')">
+            <span>ОСТАВИТЬ ЗАЯВКУ В НАШЕМ БОТЕ</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="#calculator" class="btn-secondary">
+            <span>Рассчитать окупаемость</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </a>
+        </div>
+
+        <div class="hero-sla">
+          <span class="active-sla">Ответ тимлида до 10 минут</span>
+          <span>·</span>
+          <span>Полная конфиденциальность</span>
+          <span>·</span>
+          <span>Официальный бот: @pg_performance_team_bot</span>
+        </div>
+
+        <!-- Numbers Bar -->
+        <div class="metrics-strip">
+          <div class="metric-item">
+            <div class="metric-val"><span>$</span>250<span>+</span></div>
+            <div class="metric-label">средний чек депозита (FTD)</div>
           </div>
+          <div class="metric-item">
+            <div class="metric-val">99.8<span>%</span></div>
+            <div class="metric-label">пробив фин-модерации Google</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-val">190<span>%+</span></div>
+            <div class="metric-label">средний ROI на связках</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-val"><span>$</span>50K<span>+</span></div>
+            <div class="metric-label">недельная емкость спенда</div>
+          </div>
+        </div>
 
-          <h1 class="hook-title">
-            ЕСТЬ ОФФЕР? <br>
-            <span class="gold-gradient">ЗАПУСТИМ ТЕСТ СЕГОДНЯ.</span>
-          </h1>
+      </div>
+    </section>
 
-          <p class="hook-desc">
-            Заливаем трафик в Google Ads <strong>под любую вертикаль: от Adult и Dating до чернухи, схем и Black Hat</strong>. 
-            Инхаус-сетап с Keitaro TDS, пробив модерации 99.8% и безлимитный спенд. 
-            Перейдите в бота и оставьте вводные по вашей связке — тимлид ответит в течение 10 минут.
+    <!-- =======================================================================
+         2. ПОЧУВСТВУЙТЕ РАЗНИЦУ: СТАНДАРТНЫЙ СЛИВ vs СЕТАП PANTHEON
+         ======================================================================= -->
+    <section class="section-difference" id="why-us">
+      <div class="container">
+        
+        <div class="section-head">
+          <span class="section-tag">// СРАВНЕНИЕ И АНАЛИЗ</span>
+          <h2 class="section-title">ПОЧУВСТВУЙТЕ РАЗНИЦУ</h2>
+          <p class="section-desc">
+            Почему большинство рекламодателей в Crypto & FX теряют бюджеты на банах Google, а наши клиенты стабильно масштабируют объемы.
           </p>
+        </div>
 
-          <div class="hook-action-box">
-            <a href="https://t.me/pg_performance_team_bot" target="_blank" rel="noopener noreferrer" class="btn-gold">
-              <span>⚡ ОСТАВИТЬ ЗАЯВКУ В НАШЕМ БОТЕ</span>
-              <span class="btn-arrow">→</span>
-            </a>
-
-            <div class="hook-subtext">
-              <span class="highlight">⚡ Ответ тимлида до 10 минут</span> · Полная анонимность · Официальный бот: @pg_performance_team_bot
-            </div>
+        <div class="diff-switch-wrap">
+          <div class="diff-switch">
+            <button class="diff-btn active pantheon" id="btn-pantheon" onclick="switchDifference('pantheon')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              <span>Сетап PANTHEON GROUP</span>
+            </button>
+            <button class="diff-btn" id="btn-standard" onclick="switchDifference('standard')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              <span>Как у большинства (Слив бюджета)</span>
+            </button>
           </div>
         </div>
 
-        <!-- Right: Live Terminal Cluster Showcase (Photo 2) -->
-        <div class="cluster-card">
-          <div class="cluster-header">
-            <div class="cluster-brand">
-              <img src="assets/pantheon-logo.webp" alt="Pantheon Emblem" class="cluster-logo">
-              <div>
-                <div class="cluster-title">PANTHEON CLUSTER</div>
-                <div class="cluster-sub">Google Ads Infrastructure</div>
-              </div>
-            </div>
-            <span class="cluster-tag"><span class="pulse-emerald"></span> 24/7 ONLINE</span>
-          </div>
+        <div class="diff-grid" id="diff-grid-content">
+          <!-- Populated by JS -->
+        </div>
 
-          <div class="cluster-rows">
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         3. ВЕРТИКАЛИ: ФОКУС CRYPTO & FX
+         ======================================================================= -->
+    <section class="section-niches" id="niches">
+      <div class="container">
+        
+        <div class="section-head">
+          <span class="section-tag">// НАША ЭКСПЕРТИЗА</span>
+          <h2 class="section-title">ВЕРТИКАЛИ И ИНФРАСТРУКТУРА</h2>
+          <p class="section-desc">
+            Основной приоритет — финансовые и крипто-проекты с высокими требованиями к окупаемости и защите от банов.
+          </p>
+        </div>
+
+        <div class="niche-nav" id="niche-tabs">
+          <button class="niche-tab active" onclick="switchNiche(0)">Crypto & Web3</button>
+          <button class="niche-tab" onclick="switchNiche(1)">Forex & Prop Trading</button>
+          <button class="niche-tab" onclick="switchNiche(2)">Financial Recovery</button>
+          <button class="niche-tab" onclick="switchNiche(3)">iGaming & Betting</button>
+          <button class="niche-tab" onclick="switchNiche(4)">Adult & Dating</button>
+          <button class="niche-tab" onclick="switchNiche(5)">Cloaking Shield</button>
+        </div>
+
+        <div class="niche-stage" id="niche-stage-box">
+          <!-- Populated by JS -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         4. КАЛЬКУЛЯТОР ТРАФИКА И ЮНИТ-ЭКОНОМИКИ
+         ======================================================================= -->
+    <section class="section-calculator" id="calculator">
+      <div class="container">
+        
+        <div class="section-head">
+          <span class="section-tag">// КАЛЬКУЛЯТОР ОКУПАЕМОСТИ</span>
+          <h2 class="section-title">ЧЕСТНЫЕ ЦИФРЫ И ЮНИТ-ЭКОНОМИКА</h2>
+          <p class="section-desc">
+            Выберите бюджет, вертикаль и ГЕО, чтобы увидеть прогноз окупаемости на основе наших боевых тестов.
+          </p>
+        </div>
+
+        <div class="calc-box">
+          
+          <div class="calc-controls">
             
-            <div class="cluster-row">
-              <div class="c-left">
-                <span class="c-icon">🔞</span>
-                <div>
-                  <div class="c-name">Adult & Dating</div>
-                  <div class="c-sub">OnlyFans, вебкам, 18+ воронки</div>
-                </div>
-              </div>
-              <span class="c-tag tag-gold">NO LIMITS</span>
+            <div class="calc-group">
+              <label>
+                <span>Рекламный бюджет на тест:</span>
+                <span class="calc-val-display" id="calc-budget-val">$5,000</span>
+              </label>
+              <input type="range" id="calc-budget-range" min="1000" max="30000" step="500" value="5000" oninput="recalc()">
             </div>
 
-            <div class="cluster-row">
-              <div class="c-left">
-                <span class="c-icon">💀</span>
-                <div>
-                  <div class="c-name">Gray & Black Hat</div>
-                  <div class="c-sub">Схемы, софт, чернуха, жесть</div>
-                </div>
-              </div>
-              <span class="c-tag tag-cyan">KEITARO TDS</span>
+            <div class="calc-group">
+              <label><span>Вертикаль проекта:</span></label>
+              <select class="calc-select" id="calc-niche-select" onchange="recalc()">
+                <option value="crypto" selected>Crypto & Инвест-платформы (VIP-каналы, боты)</option>
+                <option value="forex">Forex & Трейдинг (Брокеры, сигналы, проп-фирмы)</option>
+                <option value="recovery">Financial Recovery / Чарджбэк / Схемы</option>
+                <option value="gambling">Gambling & Betting (Казино, слоты, ставки)</option>
+                <option value="adult">Adult & Dating (Webcam, OnlyFans воронки)</option>
+              </select>
             </div>
 
-            <div class="cluster-row">
-              <div class="c-left">
-                <span class="c-icon">🎰</span>
-                <div>
-                  <div class="c-name">Gambling & Crypto</div>
-                  <div class="c-sub">Казино, ставки, хай-риск</div>
-                </div>
-              </div>
-              <span class="c-tag tag-gold">HIGH SPEND</span>
-            </div>
-
-            <div class="cluster-row">
-              <div class="c-left">
-                <span class="c-icon">🛡</span>
-                <div>
-                  <div class="c-name">Google Cloaking Shield</div>
-                  <div class="c-sub">Вайты под модераторов Google</div>
-                </div>
-              </div>
-              <span class="c-tag tag-cyan">99.8% PASS</span>
+            <div class="calc-group">
+              <label><span>Целевое ГЕО:</span></label>
+              <select class="calc-select" id="calc-geo-select" onchange="recalc()">
+                <option value="tier1" selected>Tier-1 (США, UK, Канада, Германия, Залив)</option>
+                <option value="latam">LatAm (Бразилия, Мексика, Колумбия)</option>
+                <option value="asia">Азия (Сингапур, Таиланд, Индия)</option>
+                <option value="cis">СНГ и Восточная Европа</option>
+              </select>
             </div>
 
           </div>
 
-          <div class="cluster-footer-bar">
-            <div>
-              <div class="cf-title">Свободные капы доступны</div>
-              <div class="cf-sub">Запустим тест связки прямо сегодня</div>
+          <div class="calc-results-card">
+            <div class="res-header">
+              <div class="res-title">Прогноз чистой прибыли (ROI):</div>
+              <div class="res-profit-sum" id="res-net-profit">+$10,500</div>
             </div>
-            <a href="https://t.me/pg_performance_team_bot" target="_blank" rel="noopener noreferrer" class="btn-cluster-go">
-              Оставить заявку →
+
+            <div class="res-metrics-grid">
+              <div class="res-metric">
+                <div class="rm-label">Квалифицированных лидов:</div>
+                <div class="rm-val" id="res-leads">420</div>
+              </div>
+              <div class="res-metric">
+                <div class="rm-label">Прогноз FTD (депозитов):</div>
+                <div class="rm-val" id="res-conversions">84</div>
+              </div>
+              <div class="res-metric">
+                <div class="rm-label">Расчетный ROI:</div>
+                <div class="rm-val" id="res-roi" style="color: var(--gold-champagne);">+210%</div>
+              </div>
+              <div class="res-metric">
+                <div class="rm-label">Срок теста:</div>
+                <div class="rm-val">3–5 дней</div>
+              </div>
+            </div>
+
+            <a href="https://t.me/pg_performance_team_bot" target="_blank" rel="noopener noreferrer" class="btn-gold" style="width: 100%;" onclick="trackLeadClick('Calculator CTA')">
+              <span>ЗАПУСТИТЬ ТЕСТ С ЭТИМ БЮДЖЕТОМ</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </a>
+
+            <p class="calc-disclaimer">
+              *Расчет основан на медианных показателях реальных открутов Pantheon Group за последний квартал.
+            </p>
           </div>
+
         </div>
 
       </div>
+    </section>
 
-      <!-- 3 Direct Fast Pillars -->
-      <div class="quick-pillars">
-        <div class="q-pillar">
-          <span class="q-icon">⚡</span>
-          <div>
-            <h4>Безлимитный спенд</h4>
-            <p>Готовы масштабировать рабочую связку в день зацепа без просадки качества.</p>
-          </div>
+    <!-- =======================================================================
+         5. БОЕВЫЕ КЕЙСЫ
+         ======================================================================= -->
+    <section class="section-cases" id="cases">
+      <div class="container">
+        
+        <div class="section-head">
+          <span class="section-tag">// РЕАЛЬНЫЕ РЕЗУЛЬТАТЫ</span>
+          <h2 class="section-title">БОЕВЫЕ КЕЙСЫ И СВЯЗКИ</h2>
+          <p class="section-desc">
+            Фактические метрики заливов из Google Ads. Живые объемы с акцентом на квалификацию и первый депозит.
+          </p>
         </div>
 
-        <div class="q-pillar">
-          <span class="q-icon">🛡</span>
-          <div>
-            <h4>Инхаус-клоакинг</h4>
-            <p>Свои мобильные прокси, Keitaro TDS и динамические Whitepages под чекеры Google.</p>
+        <div class="cases-grid">
+          
+          <div class="case-card">
+            <div>
+              <div class="case-top">
+                <span class="case-niche-pill">CRYPTO & VIP ВОРОНКА</span>
+                <span class="case-geo">ГЕО: Tier-1 (США, UK, ОАЭ)</span>
+              </div>
+              <h4>Крипто-инвест бот и VIP-клуб в Telegram</h4>
+              <p>
+                Поисковый Google Search PPC по коммерческим ключам + YouTube Ads. Прогрев через интерактивный квиз отсеивал неплатежеспособных лидов.
+              </p>
+            </div>
+            <div class="case-numbers-strip">
+              <div class="c-num-box">
+                <span class="c-val">42,500</span>
+                <span class="c-lbl">пдп в бот ($1.38)</span>
+              </div>
+              <div class="c-num-box">
+                <span class="c-val">+215%</span>
+                <span class="c-lbl">чистый ROI</span>
+              </div>
+              <div class="c-num-box">
+                <span class="c-val">1,680</span>
+                <span class="c-lbl">первых депозитов</span>
+              </div>
+            </div>
           </div>
+
+          <div class="case-card">
+            <div>
+              <div class="case-top">
+                <span class="case-niche-pill">FOREX & BROKER</span>
+                <span class="case-geo">ГЕО: Европа / LatAm</span>
+              </div>
+              <h4>Forex брокер и копитрейдинг платформа</h4>
+              <p>
+                Запуск через Google Performance Max с антибан-инфраструктурой на базе Keitaro S2S. Привлечение трейдеров с депозитами от $350.
+              </p>
+            </div>
+            <div class="case-numbers-strip">
+              <div class="c-num-box">
+                <span class="c-val">1,240</span>
+                <span class="c-lbl">квал. депозитов</span>
+              </div>
+              <div class="c-num-box">
+                <span class="c-val">$42.00</span>
+                <span class="c-lbl">CPA депозита</span>
+              </div>
+              <div class="c-num-box">
+                <span class="c-val">52 дня</span>
+                <span class="c-lbl">жизнь аккаунтов</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="case-card">
+            <div>
+              <div class="case-top">
+                <span class="case-niche-pill">FINANCIAL RECOVERY</span>
+                <span class="case-geo">ГЕО: Tier-2 / СНГ</span>
+              </div>
+              <h4>Сервис чарджбэка и возврата инвестиций</h4>
+              <p>
+                Таргетинг на пользователей, потерявших депозиты на недобросовестных площадках. Моментальная квалификация через лид-форму в боте.
+              </p>
+            </div>
+            <div class="case-numbers-strip">
+              <div class="c-num-box">
+                <span class="c-val">3,800</span>
+                <span class="c-lbl">горячих заявок</span>
+              </div>
+              <div class="c-num-box">
+                <span class="c-val">$8.50</span>
+                <span class="c-lbl">цена заявки</span>
+              </div>
+              <div class="c-num-box">
+                <span class="c-val">99.8%</span>
+                <span class="c-lbl">пробив модерации</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="case-card">
+            <div>
+              <div class="case-top">
+                <span class="case-niche-pill">ADULT & ONLYFANS</span>
+                <span class="case-geo">ГЕО: Tier-1 (США, CA)</span>
+              </div>
+              <h4>Воронка под OnlyFans и вебкам</h4>
+              <p>
+                YouTube Ads + Google Search по низкочастотным запросам. Смартлинк-прокладка с фильтрацией ботов и модераторов.
+              </p>
+            </div>
+            <div class="case-numbers-strip">
+              <div class="c-num-box">
+                <span class="c-val">184,000</span>
+                <span class="c-lbl">целевых кликов</span>
+              </div>
+              <div class="c-num-box">
+                <span class="c-val">+235%</span>
+                <span class="c-lbl">чистый ROI</span>
+              </div>
+              <div class="c-num-box">
+                <span class="c-val">48 дней</span>
+                <span class="c-lbl">без сноса связки</span>
+              </div>
+            </div>
+          </div>
+
         </div>
 
-        <div class="q-pillar">
-          <span class="q-icon">💵</span>
-          <div>
-            <h4>Расчеты строго в USDT</h4>
-            <p>Выплаты Daily / Net-3. Без лишней бюрократии, договоров и лишних вопросов.</p>
-          </div>
-        </div>
       </div>
+    </section>
 
-    </div>
+    <!-- =======================================================================
+         6. БРИФ И ЗАЯВКА НА ТЕСТ
+         ======================================================================= -->
+    <section class="section-brief" id="brief">
+      <div class="container">
+        
+        <div class="brief-container">
+          
+          <div class="brief-info">
+            <h3>ЕСТЬ ОФФЕР? <br><span class="gold-gradient">ЗАПУСТИМ ТЕСТ СЕГОДНЯ.</span></h3>
+            <p>
+              Оставьте заявку в нашем официальном Telegram-боте. Тимлид команды выйдет на связь в течение 10 минут, изучит связку и предложит оптимальную модель залива.
+            </p>
+            
+            <div class="brief-perks">
+              <div class="brief-perk">
+                <svg class="brief-perk-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Фокус на Crypto, Forex, инвест-проектах и сложных офферах</span>
+              </div>
+              <div class="brief-perk">
+                <svg class="brief-perk-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Инхаус-клоакинг Keitaro S2S и проверенные финансовые вайты</span>
+              </div>
+              <div class="brief-perk">
+                <svg class="brief-perk-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Расчеты strictly в USDT, полная конфиденциальность</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="brief-form-card">
+            <div class="form-field">
+              <label>Ваша вертикаль:</label>
+              <select class="calc-select" id="brief-vertical">
+                <option value="crypto" selected>Crypto & Web3 (Инвест-платформы, VIP-каналы)</option>
+                <option value="forex">Forex & Трейдинг (Брокеры, сигналы)</option>
+                <option value="recovery">Financial Recovery / Чарджбэк / Схемы</option>
+                <option value="gambling">Gambling & Betting</option>
+                <option value="adult">Adult & Dating (18+, Webcam)</option>
+                <option value="other">Другая сложная вертикаль</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label>Планируемый бюджет на тест:</label>
+              <input type="text" class="form-input" id="brief-budget" placeholder="Например: $3,000 – $10,000">
+            </div>
+
+            <div class="form-field">
+              <label>Ваш контакт в Telegram:</label>
+              <input type="text" class="form-input" id="brief-contact" placeholder="@username">
+            </div>
+
+            <button class="btn-gold" style="width: 100%; margin-top: 6px;" onclick="submitBriefToBot()">
+              <span>ОТПРАВИТЬ ЗАЯВКУ В БОТ</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+
+            <span style="font-size: 0.74rem; color: var(--text-muted); text-align: center;">
+              Официальный бот: @pg_performance_team_bot
+            </span>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
   </main>
 
   <!-- Sticky Mobile Bar -->
   <div class="sticky-mobile-cta">
-    <a href="https://t.me/pg_performance_team_bot" target="_blank" rel="noopener noreferrer" class="btn-gold">
-      <span>⚡ ОСТАВИТЬ ЗАЯВКУ В НАШЕМ БОТЕ →</span>
+    <a href="https://t.me/pg_performance_team_bot" target="_blank" rel="noopener noreferrer" class="btn-gold" onclick="trackLeadClick('Sticky Mobile')">
+      <span>ОСТАВИТЬ ЗАЯВКУ В НАШЕМ БОТЕ</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
     </a>
   </div>
 
   <!-- Footer -->
   <footer class="footer">
     <div class="container footer-inner">
-      <p>© 2026 PANTHEON GROUP. Google Ads Media Buying Syndicate.</p>
+      <p>© 2026 PANTHEON GROUP. Private Google Ads Media Buying Syndicate.</p>
       <a href="https://t.me/pg_performance_team_bot" target="_blank" class="footer-link">@pg_performance_team_bot</a>
     </div>
   </footer>
 
-  <!-- Dynamic FB / UTM Tracking Script -->
+  <!-- =======================================================================
+       INTERACTIVE LOGIC & DYNAMIC FB PIXEL TRACKING
+       ======================================================================= -->
   <script>
-document.addEventListener('DOMContentLoaded', () => {
-  try {
-    const urlParams = new URLSearchParams(window.location.search);
-    const pixel = urlParams.get('pixel') || urlParams.get('px') || urlParams.get('pixel_id') || '';
-    const campaign = urlParams.get('campaign_id') || urlParams.get('utm_campaign') || urlParams.get('cid') || '';
-    const adset = urlParams.get('adset_id') || urlParams.get('utm_term') || urlParams.get('aid') || '';
-    const ad = urlParams.get('ad_id') || urlParams.get('utm_content') || urlParams.get('ad') || '';
-    const fbclid = urlParams.get('fbclid') || '';
+    // --- 1. DATA: ПОЧУВСТВУЙТЕ РАЗНИЦУ ---
+    const diffData = {
+      pantheon: [
+        {
+          svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+          title: "Инхаус-клоакинг Keitaro S2S",
+          desc: "Динамические вайтпейджи под живых ревьюеров и ботов Google. Пробив финансовой модерации 99.8% без сноса кампаний в первые часы.",
+          tag: "99.8% PASS",
+          isPain: false
+        },
+        {
+          svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>',
+          title: "Квалификация лидов (FTD от $250)",
+          desc: "Прелендинги с финансовыми квизами отсеивают пустой фрод. До вашего колл-центра и CRM доходят только платежеспособные инвесторы.",
+          tag: "HIGH-INTENT",
+          isPain: false
+        },
+        {
+          svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+          title: "Прогретые агентские логи",
+          desc: "Фарм, прогретые биллинги и агентские кабинеты. Держим стабильный открут с бюджетами $10,000+ в сутки без пауз.",
+          tag: "NO LIMITS",
+          isPain: false
+        },
+        {
+          svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m19 9-5 5-4-4-3 3"/><path d="M3 3v18h18"/></svg>',
+          title: "Масштабирование x5–x10 в день зацепа",
+          desc: "Если связка зацепилась и даёт плюс — не ждём неделями. Разгоняем объёмы моментально под любые ваши капы.",
+          tag: "SCALING",
+          isPain: false
+        },
+        {
+          svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+          title: "Реалтайм S2S трекинг",
+          desc: "Прозрачная статистика, интеграция постбэков в Keitaro. Вы видите, за что платите вплоть до каждого цента.",
+          tag: "LIVE S2S",
+          isPain: false
+        },
+        {
+          svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>',
+          title: "Расчеты strictly в USDT",
+          desc: "Выплаты Daily / Net-3 в чистой крипте. Полная конфиденциальность, никаких договоров, бюрократии и лишних вопросов.",
+          tag: "USDT CRYPTO",
+          isPain: false
+        }
+      ],
+      standard: [
+        {
+          svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
+          title: "Мгновенный бан за 'Финансовые услуги'",
+          desc: "Нет своего клоакинга. Покупают дешёвые вайты из паблика и ловят мгновенный бан за 'Обход системы' в первый день.",
+          tag: "БАН ЗА БАНОМ",
+          isPain: true
+        },
+        {
+          svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+          title: "Клики есть, но депозитов в CRM ноль",
+          desc: "Сливают бюджет на ботов и школьников без фильтрации. В отделе продаж и на кассах тишина, окупаемость отрицательная.",
+          tag: "ПУСТОЙ ФРОД",
+          isPain: true
+        },
+        {
+          svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 15-5-5-4 4-3-3"/></svg>',
+          title: "Креативы выгорают за 48 часов",
+          desc: "Копируют креативы из спай-сервисов. Аудитория видит их сотый раз, CTR падает на дно, цена клика взлетает в 5 раз.",
+          tag: "ВЫГОРАНИЕ",
+          isPain: true
+        },
+        {
+          svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>',
+          title: "Подрядчик исчез после теста",
+          desc: "Наобещали дешевых лидов, взяли предоплату, слили тестовый бюджет и перестали выходить на связь в Telegram.",
+          tag: "НЕТ ОТВЕТСТВЕННОСТИ",
+          isPain: true
+        },
+        {
+          svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+          title: "Трекинг сломан, льют вслепую",
+          desc: "Постбэки не настроены, пиксель отваливается, в дашборде одни цифры, в CRM другие. Никто не знает реальный ROI.",
+          tag: "СЛЕПОЙ ЗАЛИВ",
+          isPain: true
+        },
+        {
+          svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>',
+          title: "Бюджет сгорел, лидов ноль",
+          desc: "Сливают бюджет на шаблонных баннерах, которые никто не замечает. Никакого понимания психологии и триггеров лида.",
+          tag: "СЛИВ БЮДЖЕТА",
+          isPain: true
+        }
+      ]
+    };
 
-    const parts = [];
-    if (pixel && pixel !== '1149591820984252') parts.push('p_' + pixel);
-    if (campaign) parts.push('c_' + campaign);
-    if (adset) parts.push('s_' + adset);
-    if (ad) parts.push('a_' + ad);
-    if (fbclid) parts.push('fbclid_' + fbclid.slice(0, 15));
-
-    if (parts.length > 0) {
-      const payload = parts.join('_').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
-      const fullBotLink = 'https://t.me/pg_performance_team_bot?start=' + payload;
-
-      document.querySelectorAll('a[href*="t.me/pg_performance_team_bot"]').forEach(link => {
-        link.href = fullBotLink;
-      });
+    function renderDifference(type) {
+      const container = document.getElementById('diff-grid-content');
+      const items = diffData[type];
+      container.innerHTML = items.map(item => `
+        <div class="diff-card ${item.isPain ? 'is-pain' : 'is-solution'}">
+          <div>
+            <div class="card-svg-icon ${item.isPain ? 'icon-rose' : 'icon-emerald'}">
+              ${item.svg}
+            </div>
+            <h4>${item.title}</h4>
+            <p>${item.desc}</p>
+          </div>
+          <span class="diff-tag ${item.isPain ? 'tag-red' : 'tag-green'}">${item.tag}</span>
+        </div>
+      `).join('');
     }
-  } catch (err) {
-    console.error('FB tracking error:', err);
-  }
-});
+
+    function switchDifference(type) {
+      const btnPantheon = document.getElementById('btn-pantheon');
+      const btnStandard = document.getElementById('btn-standard');
+      if (type === 'pantheon') {
+        btnPantheon.className = 'diff-btn active pantheon';
+        btnStandard.className = 'diff-btn';
+      } else {
+        btnPantheon.className = 'diff-btn';
+        btnStandard.className = 'diff-btn active standard';
+      }
+      renderDifference(type);
+    }
+
+    // --- 2. DATA: ВЕРТИКАЛИ (ФОКУС CRYPTO & FX) ---
+    const nichesData = [
+      {
+        title: "Crypto & Web3 Инвест-Платформы",
+        desc: "Инвестиционные проекты, крипто-боты, торговые сигналы, пресейлы и VIP-каналы. Привлекаем аудиторию с высокими чеками и готовностью инвестировать от $250.",
+        features: [
+          "Таргетинг на инвесторов и активных трейдеров в Google Search и YouTube Ads",
+          "Квалификация через адаптивные мини-квизы и фильтрацию платежеспособности",
+          "Инхаус-прелендинги с защитой от чекеров финансовой политики Google",
+          "Мгновенный перевод прогретого трафика в ваш Telegram-бот или CRM"
+        ],
+        specs: [
+          { label: "Средний чек депозита:", val: "$250 – $2,500+" },
+          { label: "Качество лидов:", val: "Квалифицированные (90%+)", class: "highlight-green" },
+          { label: "Каналы трафика:", val: "Google Search PPC + YouTube" },
+          { label: "Средний ROI партнеров:", val: "+210% – +320%", class: "highlight-gold" }
+        ]
+      },
+      {
+        title: "Forex, CFDs & Prop Trading",
+        desc: "Форекс-брокеры, проп-трейдинговые компании, копитрейдинг сервисы и торговые советники. Заливаем горячий поисковый трафик на регистрацию и депозит.",
+        features: [
+          "Google Performance Max + Google Search по горячим коммерческим ключам",
+          "Динамические финансовые вайты (аналитика, экономические календари, софт)",
+          "Оптимизация рекламных кампаний под событие первого депозита (FTD)",
+          "Стабильный открут через прогретые агентские аккаунты без пауз"
+        ],
+        specs: [
+          { label: "ГЕО в приоритете:", val: "Tier-1, Европа, LatAm, Азия" },
+          { label: "Стоимость FTD:", val: "Ниже рынка на 25–35%", class: "highlight-green" },
+          { label: "Емкость спенда:", val: "До $80,000+ в неделю" },
+          { label: "Модель работы:", val: "CPA / RevShare / Фикс", class: "highlight-gold" }
+        ]
+      },
+      {
+        title: "Financial Recovery / Чарджбэк / Схемы",
+        desc: "Услуги возврата средств от брокеров и крипто-платформ, юридические консультации и специализированные схемы. Максимальный конверт в заявку.",
+        features: [
+          "Поисковый PPC по запросам пострадавших пользователей ('как вернуть', 'отзывы')",
+          "Инхаус-клоакинг Keitaro S2S с базой IP-адресов модераторов Google",
+          "Лид-формы и воронки в Telegram с моментальной передачей контакта",
+          "Высокий CR из клика в заявку (от 8% до 14%)"
+        ],
+        specs: [
+          { label: "CR в заявку:", val: "До 12–14%", class: "highlight-green" },
+          { label: "Формат приёма лидов:", val: "Telegram-боты / Веб-формы" },
+          { label: "Скорость запуска теста:", val: "До 24 часов" },
+          { label: "Конфиденциальность:", val: "Строго анонимно", class: "highlight-gold" }
+        ]
+      },
+      {
+        title: "iGaming & Betting (Казино, Слоты)",
+        desc: "Онлайн-казино, слоты, ставки на спорт, краш-игры и крипто-казино. Заливаем любые ГЕО (Tier-1, LatAm, Азия) с максимальным LTV и FTD.",
+        features: [
+          "Google Performance Max и Google Search кампании",
+          "Локализованные прелендинги с интерактивом (колесо бонусов, демо-игры)",
+          "Оптимизация под первое пополнение баланса игроком",
+          "Реактивация и дожим через кастомные пуш- и TG-воронки"
+        ],
+        specs: [
+          { label: "ГЕО в приоритете:", val: "США, Бразилия, Чили, Индия" },
+          { label: "Пробив модерации:", val: "99.8%", class: "highlight-green" },
+          { label: "Объёмы открута:", val: "До $100,000+ в неделю" },
+          { label: "Модель работы:", val: "CPA / RevShare", class: "highlight-gold" }
+        ]
+      },
+      {
+        title: "Adult & Dating Воронки",
+        desc: "OnlyFans, вебкам-сервисы, адалт-дейтинг и 18+ смартлинки. Удерживаем стабильный открут в Google Ads без моментальных сносов аккаунтов.",
+        features: [
+          "Поисковый Google PPC по ключевым запросам с высоким намерениям",
+          "Адаптивные видео-креативы в YouTube Ads с прогревом",
+          "Инхаус-прелендинги с возрастной фильтрацией и защитой от чекеров",
+          "Прямая передача качественного трафика в вашу воронку или Telegram"
+        ],
+        specs: [
+          { label: "Источники трафика:", val: "Google Search PPC + YouTube" },
+          { label: "Спенд на связку:", val: "Безлимитно (от $1,500/день)" },
+          { label: "Срок жизни кампаний:", val: "40–60+ дней", class: "highlight-green" },
+          { label: "Средний ROI:", val: "+190% – +250%", class: "highlight-gold" }
+        ]
+      },
+      {
+        title: "Google Cloaking Shield (Инфраструктура)",
+        desc: "Наш собственный инженерный сетап клоакинга и антибана. Обеспечиваем полную маскировку серых и черных связок от модераторов Google.",
+        features: [
+          "Keitaro TDS S2S с постоянно обновляемыми черными списками IP ботов Google",
+          "Генерация динамических белых сайтов с живым кодом и структурой",
+          "Резидентские и мобильные 4G/5G прокси под каждый аккаунт",
+          "Постоянный мониторинг статуса кампаний и автоматическая замена"
+        ],
+        specs: [
+          { label: "Пробив чекеров:", val: "99.8%", class: "highlight-green" },
+          { label: "База ботов Google:", val: "500,000+ сигнатур" },
+          { label: "Тип интеграции:", val: "JS / PHP / Redirect / Iframe" },
+          { label: "Готовность к тесту:", val: "Прямо сейчас", class: "highlight-gold" }
+        ]
+      }
+    ];
+
+    function renderNiche(idx) {
+      const data = nichesData[idx];
+      const stage = document.getElementById('niche-stage-box');
+      stage.innerHTML = `
+        <div class="niche-content-grid">
+          <div class="niche-main">
+            <h3>${data.title}</h3>
+            <p>${data.desc}</p>
+            <div class="niche-features-list">
+              ${data.features.map(f => `
+                <div class="niche-feature">
+                  <svg class="niche-check-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>${f}</span>
+                </div>
+              `).join('')}
+            </div>
+            <a href="https://t.me/pg_performance_team_bot" target="_blank" rel="noopener noreferrer" class="btn-gold" onclick="trackLeadClick('Niche Section Button')">
+              <span>ОБСУДИТЬ СВЯЗКУ В БОТЕ</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+          <div class="niche-specs">
+            ${data.specs.map(s => `
+              <div class="spec-row">
+                <span class="spec-label">${s.label}</span>
+                <span class="spec-val ${s.class || ''}">${s.val}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function switchNiche(idx) {
+      const tabs = document.querySelectorAll('.niche-tab');
+      tabs.forEach((tab, i) => {
+        tab.className = (i === idx) ? 'niche-tab active' : 'niche-tab';
+      });
+      renderNiche(idx);
+    }
+
+    // --- 3. КАЛЬКУЛЯТОР ЮНИТ-ЭКОНОМИКИ ---
+    function recalc() {
+      const budget = parseInt(document.getElementById('calc-budget-range').value, 10);
+      document.getElementById('calc-budget-val').textContent = '$' + budget.toLocaleString('en-US');
+
+      const niche = document.getElementById('calc-niche-select').value;
+      const geo = document.getElementById('calc-geo-select').value;
+
+      let cpl = 12.0; // Cost Per Qualified Lead
+      let leadToFtd = 0.20; // 20% conversion from lead to FTD
+      let roiMultiplier = 2.1;
+
+      if (niche === 'crypto') { cpl = 11.5; leadToFtd = 0.22; roiMultiplier = 2.25; }
+      else if (niche === 'forex') { cpl = 14.0; leadToFtd = 0.18; roiMultiplier = 2.15; }
+      else if (niche === 'recovery') { cpl = 8.5; leadToFtd = 0.25; roiMultiplier = 2.4; }
+      else if (niche === 'gambling') { cpl = 9.0; leadToFtd = 0.28; roiMultiplier = 2.0; }
+      else if (niche === 'adult') { cpl = 6.0; leadToFtd = 0.35; roiMultiplier = 2.2; }
+
+      if (geo === 'tier1') { cpl *= 1.35; roiMultiplier *= 1.12; }
+      else if (geo === 'latam') { cpl *= 0.65; }
+      else if (geo === 'asia') { cpl *= 0.60; }
+      else if (geo === 'cis') { cpl *= 0.75; }
+
+      const leads = Math.round(budget / cpl);
+      const ftds = Math.round(leads * leadToFtd);
+      const netProfit = Math.round(budget * (roiMultiplier - 1));
+      const roiPercent = Math.round((roiMultiplier - 1) * 100);
+
+      document.getElementById('res-leads').textContent = leads.toLocaleString('en-US');
+      document.getElementById('res-conversions').textContent = ftds.toLocaleString('en-US');
+      document.getElementById('res-net-profit').textContent = '+$' + netProfit.toLocaleString('en-US');
+      document.getElementById('res-roi').textContent = '+' + roiPercent + '%';
+    }
+
+    // --- 4. FB PIXEL CLICK TRACKING ---
+    function trackLeadClick(buttonName) {
+      try {
+        if (typeof fbq === 'function') {
+          fbq('track', 'Lead', {
+            content_name: buttonName || 'Telegram Button Click',
+            currency: 'USD',
+            value: 1.0
+          });
+          fbq('track', 'Contact');
+        }
+      } catch (e) {
+        console.warn('Pixel tracking error:', e);
+      }
+    }
+
+    // --- 5. БРИФ: ОТПРАВКА В БОТ ---
+    function submitBriefToBot() {
+      trackLeadClick('Brief Submit');
+      const vertical = document.getElementById('brief-vertical').value;
+      const budget = document.getElementById('brief-budget').value.trim() || 'не указан';
+      const contact = document.getElementById('brief-contact').value.trim() || 'не указан';
+
+      const payload = `b_${vertical}_${encodeURIComponent(budget).slice(0, 20)}`.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 60);
+      window.open('https://t.me/pg_performance_team_bot?start=' + (payload || 'brief'), '_blank');
+    }
+
+    // --- 6. DYNAMIC FB / UTM TRACKING SCRIPT ---
+    document.addEventListener('DOMContentLoaded', () => {
+      renderDifference('pantheon');
+      renderNiche(0);
+      recalc();
+
+      try {
+        const urlParams = new URLSearchParams(window.location.search);
+        const pixel = urlParams.get('pixel') || urlParams.get('px') || urlParams.get('pixel_id') || '';
+        const campaign = urlParams.get('campaign_id') || urlParams.get('utm_campaign') || urlParams.get('cid') || '';
+        const adset = urlParams.get('adset_id') || urlParams.get('utm_term') || urlParams.get('aid') || '';
+        const ad = urlParams.get('ad_id') || urlParams.get('utm_content') || urlParams.get('ad') || '';
+        const fbclid = urlParams.get('fbclid') || '';
+
+        const parts = [];
+        if (pixel && pixel !== '1149591820984252') parts.push('p_' + pixel);
+        if (campaign) parts.push('c_' + campaign);
+        if (adset) parts.push('s_' + adset);
+        if (ad) parts.push('a_' + ad);
+        if (fbclid) parts.push('fbclid_' + fbclid.slice(0, 15));
+
+        if (parts.length > 0) {
+          const payload = parts.join('_').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
+          const fullBotLink = 'https://t.me/pg_performance_team_bot?start=' + payload;
+
+          document.querySelectorAll('a[href*="t.me/pg_performance_team_bot"]').forEach(link => {
+            link.href = fullBotLink;
+          });
+        }
+      } catch (err) {
+        console.error('Tracking Error:', err);
+      }
+    });
   </script>
 </body>
 </html>

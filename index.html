@@ -1296,7 +1296,7 @@ body {
           <span>GOOGLE ADS // ONLINE</span>
         </div>
 
-        <a href="https://t.me/pg_performance_team_bot" target="_blank" rel="noopener noreferrer" class="header-btn" onclick="trackLeadClick('Header Button')">
+        <a href="https://t.me/pg_performance_team_bot" target="_blank" rel="noopener noreferrer" class="header-btn">
           <span>В Telegram-бот</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </a>
@@ -1331,7 +1331,7 @@ body {
             </p>
 
             <div class="hero-actions">
-              <a href="https://t.me/pg_performance_team_bot" target="_blank" rel="noopener noreferrer" class="btn-gold" onclick="trackLeadClick('Hero Primary')">
+              <a href="https://t.me/pg_performance_team_bot" target="_blank" rel="noopener noreferrer" class="btn-gold">
                 <span>ПЕРЕЙТИ В БОТА И НАЧАТЬ ЗАЛИВ</span>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </a>
@@ -1424,7 +1424,7 @@ body {
                   <div class="tf-title">Свободные капы доступны</div>
                   <div class="tf-sub">Запустим тест связки сегодня</div>
                 </div>
-                <a href="https://t.me/pg_performance_team_bot" target="_blank" rel="noopener noreferrer" class="btn-term-go" onclick="trackLeadClick('Terminal Button')">
+                <a href="https://t.me/pg_performance_team_bot" target="_blank" rel="noopener noreferrer" class="btn-term-go">
                   Обсудить в боте →
                 </a>
               </div>
@@ -1672,7 +1672,7 @@ body {
           </div>
 
           <div class="cta-banner-action">
-            <a href="https://t.me/pg_performance_team_bot" target="_blank" rel="noopener noreferrer" class="btn-gold" onclick="trackLeadClick('Bottom Banner CTA')">
+            <a href="https://t.me/pg_performance_team_bot" target="_blank" rel="noopener noreferrer" class="btn-gold">
               <span>ПЕРЕЙТИ В TELEGRAM БОТ</span>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </a>
@@ -1686,7 +1686,7 @@ body {
 
   <!-- Sticky Mobile Bar -->
   <div class="sticky-mobile-cta">
-    <a href="https://t.me/pg_performance_team_bot" target="_blank" rel="noopener noreferrer" class="btn-gold" onclick="trackLeadClick('Sticky Mobile')">
+    <a href="https://t.me/pg_performance_team_bot" target="_blank" rel="noopener noreferrer" class="btn-gold">
       <span>ПЕРЕЙТИ В БОТА (ОТВЕТ ДО 10 МИН)</span>
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
     </a>
@@ -1942,7 +1942,7 @@ body {
                 </div>
               `).join('')}
             </div>
-            <a href="https://t.me/pg_performance_team_bot" target="_blank" rel="noopener noreferrer" class="btn-gold" onclick="trackLeadClick('Niche Section Button')">
+            <a href="https://t.me/pg_performance_team_bot" target="_blank" rel="noopener noreferrer" class="btn-gold">
               <span>ОБСУДИТЬ СВЯЗКУ В БОТЕ</span>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </a>
@@ -1967,20 +1967,9 @@ body {
       renderNiche(idx);
     }
 
-    // --- 3. FB PIXEL CLICK TRACKING ---
+    // --- 3. CLICK TRACKING (NO-OP: Leads strictly fired server-side via Telegram Bot after message submission) ---
     function trackLeadClick(buttonName) {
-      try {
-        if (typeof fbq === 'function') {
-          fbq('track', 'Lead', {
-            content_name: buttonName || 'Telegram Button Click',
-            currency: 'USD',
-            value: 1.0
-          });
-          fbq('track', 'Contact');
-        }
-      } catch (e) {
-        console.warn('Pixel tracking error:', e);
-      }
+      // Intentional no-op to prevent false FB conversions on button clicks.
     }
 
     // --- 4. DYNAMIC FB / UTM TRACKING SCRIPT ---

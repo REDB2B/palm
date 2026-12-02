@@ -22,14 +22,23 @@
     s.parentNode.insertBefore(t,s)}(window, document,'script',
     'https://connect.facebook.net/en_US/fbevents.js');
     
-    // Dynamic / Default Pixel Init
+    // Dynamic / Default Pixel Init + Shared External ID for 100% CAPI Matching
     (function() {
       try {
+        let clickId = '';
+        try { clickId = sessionStorage.getItem('pg_click_id') || ''; } catch (_) {}
+        if (!clickId) {
+          clickId = 'pg' + Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4);
+          try { sessionStorage.setItem('pg_click_id', clickId); } catch (_) {}
+        }
+        window.__pgClickId = clickId;
+        window.__pgFirstSeenMs = Date.now();
+
         const urlParams = new URLSearchParams(window.location.search);
         const dynamicPixel = urlParams.get('pixel') || urlParams.get('px') || urlParams.get('pixel_id') || '1149591820984252';
-        fbq('init', dynamicPixel);
+        fbq('init', dynamicPixel, { external_id: clickId });
         if (dynamicPixel !== '1149591820984252') {
-          fbq('init', '1149591820984252');
+          fbq('init', '1149591820984252', { external_id: clickId });
         }
         fbq('track', 'PageView');
       } catch (e) {
@@ -1972,33 +1981,106 @@ body {
       // Intentional no-op to prevent false FB conversions on button clicks.
     }
 
-    // --- 4. DYNAMIC FB / UTM TRACKING SCRIPT ---
+    // --- 4. DYNAMIC FB / CAPI CLICK-BRIDGE TRACKING SCRIPT ---
+    // ВАЖНО: Вставьте сюда URL вашего бота на Render (без слеша в конце), например:
+    // const BOT_TRACKER_URL = 'https://pantheon-telegram-bot.onrender.com';
+    const BOT_TRACKER_URL = 'https://YOUR-RENDER-BOT.onrender.com';
+
+    function getCookieValue(name) {
+      try {
+        const match = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+        return match ? decodeURIComponent(match[1]) : '';
+      } catch (_) {
+        return '';
+      }
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       renderDifference('pantheon');
       renderNiche(0);
 
       try {
         const urlParams = new URLSearchParams(window.location.search);
-        const pixel = urlParams.get('pixel') || urlParams.get('px') || urlParams.get('pixel_id') || '';
+        const trackerBase = (urlParams.get('bot_url') || BOT_TRACKER_URL || '').replace(/\/+$/, '');
+        const hasTracker = trackerBase && !trackerBase.includes('YOUR-RENDER-BOT');
+
+        const clickId = window.__pgClickId || ('pg' + Date.now().toString(36));
+        const firstSeenMs = window.__pgFirstSeenMs || Date.now();
+        const pixel = urlParams.get('pixel') || urlParams.get('px') || urlParams.get('pixel_id') || '1149591820984252';
         const campaign = urlParams.get('campaign_id') || urlParams.get('utm_campaign') || urlParams.get('cid') || '';
         const adset = urlParams.get('adset_id') || urlParams.get('utm_term') || urlParams.get('aid') || '';
         const ad = urlParams.get('ad_id') || urlParams.get('utm_content') || urlParams.get('ad') || '';
         const fbclid = urlParams.get('fbclid') || '';
 
-        const parts = [];
-        if (pixel && pixel !== '1149591820984252') parts.push('p_' + pixel);
-        if (campaign) parts.push('c_' + campaign);
-        if (adset) parts.push('s_' + adset);
-        if (ad) parts.push('a_' + ad);
-        if (fbclid) parts.push('fbclid_' + fbclid.slice(0, 15));
-
-        if (parts.length > 0) {
-          const payload = parts.join('_').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
-          const fullBotLink = 'https://t.me/pg_performance_team_bot?start=' + payload;
-
-          document.querySelectorAll('a[href*="t.me/pg_performance_team_bot"]').forEach(link => {
-            link.href = fullBotLink;
+        function buildPayload() {
+          const fbpCookie = getCookieValue('_fbp');
+          let fbcCookie = getCookieValue('_fbc');
+          if (!fbcCookie && fbclid) {
+            fbcCookie = 'fb.1.' + firstSeenMs + '.' + fbclid;
+          }
+          return JSON.stringify({
+            click_id: clickId,
+            external_id: clickId,
+            pixel: pixel,
+            campaign_id: campaign,
+            adset_id: adset,
+            ad_id: ad,
+            fbclid: fbclid,
+            fbc: fbcCookie,
+            fbp: fbpCookie,
+            url: window.location.href,
+            ua: navigator.userAgent,
+            ts: firstSeenMs
           });
+        }
+
+        function sendClickData(useBeacon) {
+          if (!hasTracker) return;
+          const endpoint = trackerBase + '/track-click';
+          const body = buildPayload();
+          try {
+            if (useBeacon && navigator.sendBeacon) {
+              const blob = new Blob([body], { type: 'text/plain;charset=UTF-8' });
+              navigator.sendBeacon(endpoint, blob);
+            } else {
+              fetch(endpoint, {
+                method: 'POST',
+                keepalive: true,
+                headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+                body: body
+              }).catch(() => {});
+            }
+          } catch (_) {}
+        }
+
+        const botLinks = document.querySelectorAll('a[href*="t.me/pg_performance_team_bot"]');
+
+        if (hasTracker) {
+          // Короткий ID вмещается в лимит Telegram (64 символа), а полный fbclid + fbp + IP лежат на сервере бота
+          const fullBotLink = 'https://t.me/pg_performance_team_bot?start=k_' + clickId;
+          botLinks.forEach(link => {
+            link.href = fullBotLink;
+            link.addEventListener('click', () => sendClickData(true));
+          });
+
+          // Отправляем сразу и обновляем через 900мс, когда fbevents.js допишет _fbp и _fbc
+          sendClickData(false);
+          setTimeout(() => sendClickData(false), 900);
+        } else {
+          const parts = [];
+          if (pixel && pixel !== '1149591820984252') parts.push('p_' + pixel);
+          if (campaign) parts.push('c_' + campaign);
+          if (adset) parts.push('s_' + adset);
+          if (ad) parts.push('a_' + ad);
+
+          if (parts.length > 0) {
+            const payload = parts.join('_').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
+            const fullBotLink = 'https://t.me/pg_performance_team_bot?start=' + payload;
+            botLinks.forEach(link => {
+              link.href = fullBotLink;
+            });
+          }
+          console.warn('[Pantheon Tracking] Укажите ваш URL Render в BOT_TRACKER_URL для передачи полного fbclid/fbp!');
         }
       } catch (err) {
         console.error('Tracking Error:', err);
